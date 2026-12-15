@@ -72,8 +72,8 @@
       "ascent.m5.title": "Data & AI",
       "ascent.m5.text": "GenAI von der Idee in den Betrieb, Datenpipelines darunter, Enablement für die Fachbereiche.",
       "ascent.m6.year": "2027",
-      "ascent.m6.title": "Nächster Schritt",
-      "ascent.m6.text": "Verfügbar ab 01.04.2027. München, Nürnberg, Schweiz und Liechtenstein passen.",
+      "ascent.m6.title": "Ab 01.04.2027 verfügbar",
+      "ascent.m6.text": "München, Nürnberg, Schweiz und Liechtenstein — auch Kanada, Norwegen und Schweden sind möglich.",
 
       "work.kicker": "Schwerpunkte",
       "work.title": "Was ich baue.",
@@ -163,10 +163,10 @@
       "faq.a6": "Alles möglich. Ich habe vor Ort gearbeitet und verteilte Teams sowie externe Dienstleister gesteuert.",
 
       "contact.kicker": "Kontakt",
-      "contact.title": "Diese Seite gehört<br><em>zum Lebenslauf.</em>",
-      "contact.sub": "Die Seite erg\u00e4nzt den Lebenslauf um Haltung, Schwerpunkte und Werdegang.",
-      "contact.email": "E-Mail",
-      "contact.linkedin": "LinkedIn",
+      "contact.title": "Lass uns<br><em>kurz sprechen.</em>",
+      "contact.sub": "Ob Stelle, Projekt oder erst mal ein Gespräch: Schreib mir — ich melde mich.",
+      "contact.email": "E-Mail schreiben",
+      "contact.linkedin": "Auf LinkedIn melden",
       "contact.note": "München · verfügbar ab 01.04.2027 · Deutsch und Englisch",
 
       "footer.copy": "© 2026 Tobias Burkard · Pitch CV",
@@ -239,8 +239,8 @@
       "ascent.m5.title": "Data & AI",
       "ascent.m5.text": "GenAI from idea to operations, data pipelines underneath, enablement for the business.",
       "ascent.m6.year": "2027",
-      "ascent.m6.title": "Next step",
-      "ascent.m6.text": "Available from 1 April 2027. Munich, Nuremberg, Switzerland and Liechtenstein all work.",
+      "ascent.m6.title": "Available from 1 April 2027",
+      "ascent.m6.text": "Munich, Nuremberg, Switzerland and Liechtenstein — Canada, Norway and Sweden are on the table too.",
 
       "work.kicker": "Focus areas",
       "work.title": "What I build.",
@@ -330,10 +330,10 @@
       "faq.a6": "All of it. I have worked on-site and steered distributed teams and external vendors.",
 
       "contact.kicker": "Contact",
-      "contact.title": "This page belongs<br><em>to the CV.</em>",
-      "contact.sub": "The page adds attitude, focus areas and career to the CV.",
-      "contact.email": "Email",
-      "contact.linkedin": "LinkedIn",
+      "contact.title": "Let's have<br><em>a short talk.</em>",
+      "contact.sub": "Role, project, or just a first conversation: write to me — I'll get back to you.",
+      "contact.email": "Write by email",
+      "contact.linkedin": "Reach me on LinkedIn",
       "contact.note": "Munich · available from 1 April 2027 · German and English",
 
       "footer.copy": "© 2026 Tobias Burkard · Pitch CV",

@@ -953,23 +953,51 @@ img { max-width: 100%; }
   color: rgba(255,255,255,.86);
 }
 
-
-.contact-links { display: grid; gap: 10px; }
-.contact-link {
+.contact-links {
   display: grid;
-  gap: 2px;
-  padding: 13px 18px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.2);
-  background: rgba(11,16,32,.52);
-  backdrop-filter: blur(10px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 640px;
+  margin: 40px auto 0;
+}
+.contact-link {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 18px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(11,16,32,.55);
+  backdrop-filter: blur(12px);
   text-decoration: none;
-  transition: border-color .25s, background .25s, transform .25s;
+  text-align: left;
+  overflow: hidden;
+  transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+}
+.contact-link::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 14px; bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: rgba(255,255,255,.25);
+  transition: background .25s;
 }
 .contact-link:hover {
-  border-color: rgba(255,122,89,.65);
-  background: rgba(11,16,32,.62);
-  transform: translateY(-2px);
+  border-color: rgba(255,122,89,.55);
+  background: rgba(11,16,32,.68);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+}
+.contact-link:hover::before { background: var(--accent); }
+.contact-link-primary {
+  border-color: rgba(255,122,89,.45);
+  background: rgba(255,122,89,.12);
+}
+.contact-link-primary::before { background: var(--accent); }
+.contact-link-primary:hover {
+  border-color: rgba(255,122,89,.75);
+  background: rgba(255,122,89,.2);
 }
 .contact-label {
   font-size: 10.5px;
@@ -980,13 +1008,15 @@ img { max-width: 100%; }
 }
 .contact-value {
   font-family: var(--font-display);
-  font-size: 14.5px;
+  font-size: 15px;
+  font-weight: 600;
   color: #fff;
   word-break: break-word;
 }
 .final-note {
-  margin-top: 26px;
+  margin-top: 34px;
   font-size: 12.5px;
+  letter-spacing: .04em;
   color: rgba(255,255,255,.62);
 }
 
@@ -1071,7 +1101,7 @@ img { max-width: 100%; }
   .station { grid-template-columns: 1fr; gap: 6px; padding: 22px 0 22px 26px; }
   .station::before { top: 28px; }
   .zoom-rail { right: 16px; }
-    .contact-links { width: 100%; max-width: 420px; text-align: left; }
+  .contact-links { grid-template-columns: 1fr; width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; }
 }
 
 @media (max-width: 640px) {

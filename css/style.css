@@ -188,7 +188,7 @@ img { max-width: 100%; }
 .sky-img {
   position: absolute; inset: -6%;
   z-index: 0;
-  background: url("../assets/img/hero-sky.png") center / cover no-repeat;
+  background: url("../assets/img/hero-sky.webp") center / cover no-repeat;
   animation: kenburns 80s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -207,7 +207,7 @@ img { max-width: 100%; }
   position: absolute;
   top: 0; bottom: 0; left: 0;
   width: calc(100% + var(--tile));
-  background: url("../assets/img/clouds-alpha.png") repeat-x center;
+  background: url("../assets/img/clouds-alpha.webp") repeat-x center;
   background-size: var(--tile) auto;
   will-change: transform;
 }
@@ -499,7 +499,7 @@ img { max-width: 100%; }
   will-change: transform;
 }
 .zoom-mountain-img {
-  background: url("../assets/img/zoom-vista.png") center 28% / cover no-repeat;
+  background: url("../assets/img/zoom-vista.webp") center 28% / cover no-repeat;
   transform-origin: 50% 21%;
 }
 /* readability vignette + fade into the dark section below (unscaled) */
@@ -528,7 +528,7 @@ img { max-width: 100%; }
   position: absolute; left: -5%; bottom: -6%;
   width: 110%; height: 46%;
   z-index: 3;
-  background: url("../assets/img/zoom-rocks.png") center bottom / cover no-repeat;
+  background: url("../assets/img/zoom-rocks.webp") center bottom / cover no-repeat;
   transform: translateY(58%);
   pointer-events: none;
   will-change: transform;
@@ -904,7 +904,7 @@ img { max-width: 100%; }
   content: "";
   position: absolute; inset: -5%;
   z-index: 0;
-  background: url("../assets/img/final-sky.png") center / cover no-repeat;
+  background: url("../assets/img/final-sky.webp") center / cover no-repeat;
   animation: kenburns 95s ease-in-out infinite alternate;
 }
 .final-cta::after {
@@ -1046,7 +1046,7 @@ img { max-width: 100%; }
   content: "";
   position: absolute; top: 0; bottom: 0; left: 0;
   width: calc(100% + 1344px);
-  background: url("../assets/img/mist-tile.png") repeat-x left center / 1344px 100%;
+  background: url("../assets/img/mist-tile.webp") repeat-x left center / 1344px 100%;
   will-change: transform;
 }
 .mist-a { bottom: 24%; height: 15%; opacity: .38; }

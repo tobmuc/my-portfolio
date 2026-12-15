@@ -166,7 +166,6 @@
       "contact.title": "Diese Seite gehört<br><em>zum Lebenslauf.</em>",
       "contact.sub": "Die Seite erg\u00e4nzt den Lebenslauf um Haltung, Schwerpunkte und Werdegang.",
       "contact.email": "E-Mail",
-      "contact.phone": "Telefon",
       "contact.linkedin": "LinkedIn",
       "contact.note": "München · verfügbar ab 01.04.2027 · Deutsch und Englisch",
 
@@ -334,7 +333,6 @@
       "contact.title": "This page belongs<br><em>to the CV.</em>",
       "contact.sub": "The page adds attitude, focus areas and career to the CV.",
       "contact.email": "Email",
-      "contact.phone": "Phone",
       "contact.linkedin": "LinkedIn",
       "contact.note": "Munich · available from 1 April 2027 · German and English",
 

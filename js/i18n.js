@@ -1,0 +1,429 @@
+/* ═══════════════════════════════════════════════════════════
+   PITCH CV — DE / EN copy + language switch
+   All page text lives here. HTML carries data-i18n keys.
+   No project details, no budget figures, no internal systems.
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var COPY = {
+    de: {
+      "nav.profile": "Profil",
+      "nav.ascent": "Werdegang",
+      "nav.work": "Schwerpunkte",
+      "nav.skills": "Skills",
+      "nav.faq": "FAQ",
+      "nav.cta": "Kontakt",
+      "nav.lang": "Sprache",
+
+      "hero.badge": "München · verfügbar ab 01.04.2027 · offen für die Schweiz",
+      "hero.kicker": "Pitch CV · Software & AI",
+      "hero.role": "Software & AI Engineer",
+      "hero.tagline": "Software, die im Alltag trägt.",
+      "hero.sub": "13+ Jahre IT: 3,5 Jahre externe Beratung, 9,5 Jahre BMW Group und BMW Bank. Darunter ein Fundament aus 6 Jahren Softwareentwicklung. Heute verbinde ich Fachbereich, Daten und KI — von der ersten Anforderung bis in den Betrieb.",
+      "hero.cta1": "Schwerpunkte",
+      "hero.cta2": "Kontakt",
+
+      "profile.kicker": "Kurzprofil",
+      "profile.title": "Wie ich arbeite.",
+      "profile.sub": "Vier Dinge, die in jedem Projekt wiederkommen.",
+      "profile.role": "Software & AI · München",
+      "profile.photoAlt": "Portrait von Tobias Burkard",
+
+      "radar.kicker": "Profil je nach Anforderung",
+      "radar.title": "Die Spinnenweb-Sicht.",
+      "radar.sub": "Richtwerte, keine Zertifikate. Die Sicht wechselt von selbst — oder wähle die Anforderung.",
+      "radar.controlsLabel": "Anforderung wählen",
+      "radar.svgLabel": "Spinnendiagramm: Software-Profil",
+      "radar.ai": "AI & GenAI",
+      "radar.data": "Data & Analytics",
+      "radar.product": "Product & Delivery",
+      "radar.consulting": "Consulting & Enablement",
+      "axis.sw": "Softwareentwicklung",
+      "axis.data": "Datengetriebene Entscheidungen",
+      "axis.customer": "Kunden & Domäne",
+      "axis.product": "Produkte verbessern",
+      "axis.enablement": "Wissen weitergeben",
+      "axis.ai": "Von der Idee zur Lösung",
+      "axis.auto": "Alltag beschleunigen",
+
+      "p1.title": "Anforderung, Code, Betrieb",
+      "p1.text": "Ich kläre mit dem Fachbereich, was gebraucht wird, baue die Lösung und halte sie am Laufen. Eine Person über die ganze Kette, vom Workshop bis zum Betrieb.",
+      "p2.title": "Qualität mit Messlatte",
+      "p2.text": "Bevor etwas live geht, wird es gemessen. Ich baue Prüfmaßstäbe, an denen sich jedes Modell und jede Auswertung behaupten muss.",
+      "p3.title": "Menschen mitnehmen",
+      "p3.text": "Neue Werkzeuge funktionieren erst, wenn Menschen sie benutzen. Ich erkläre, begleite und bleibe ansprechbar — auch nach dem Rollout.",
+      "p4.title": "Daten und Software zusammen",
+      "p4.text": "Datenstrecken und Anwendungen sind für mich ein System. Ich habe beides gebaut und rede mit beiden Teams auf Augenhöhe.",
+
+      "ascent.m1.year": "2002–2012",
+      "ascent.m1.title": "Fundament",
+      "ascent.m1.text": "Ausbildung zum Fachinformatiker, Fachabitur, Studium der Wirtschaftsinformatik. Erste Schritte in Web und CRM.",
+      "ascent.m2.year": "2012–2017",
+      "ascent.m2.title": "Consulting",
+      "ascent.m2.text": "Externe Beratung in der Automotive-IT: Anforderungen, Prozessautomatisierung, IT-Service-Prozesse. Erste fachliche Teamführung.",
+      "ascent.m3.year": "2017–2020",
+      "ascent.m3.title": "Software Engineering",
+      "ascent.m3.text": "Kundenportal im Bankumfeld: Java-EE-Backend, CI/CD, Container, Rollouts in mehrere Märkte.",
+      "ascent.m4.year": "2020–2023",
+      "ascent.m4.title": "Product Ownership",
+      "ascent.m4.text": "Webplattformen: Anforderungen über Abteilungen hinweg, Dienstleistersteuerung, Frontend-Modernisierung.",
+      "ascent.m5.year": "2023–heute",
+      "ascent.m5.title": "Data & AI",
+      "ascent.m5.text": "GenAI von der Idee in den Betrieb, Datenpipelines darunter, Enablement für die Fachbereiche.",
+      "ascent.m6.year": "2027",
+      "ascent.m6.title": "Nächster Schritt",
+      "ascent.m6.text": "Verfügbar ab 01.04.2027. München, Nürnberg, Schweiz und Liechtenstein passen.",
+
+      "work.kicker": "Schwerpunkte",
+      "work.title": "Was ich baue.",
+      "work.sub": "Vier Felder, in denen ich zu Hause bin.",
+
+      "c1.word": "GenAI",
+      "c1.title": "KI-Anwendungen, die im Alltag bestehen",
+      "c1.text": "Sprachmodelle sauber angebunden, mit klaren Grenzen und einem Prüfmaßstab, bevor sie live gehen. Von der Idee bis zum Betrieb.",
+      "c2.word": "Data",
+      "c2.title": "Datenstrecken unter den Entscheidungen",
+      "c2.text": "Ingestion, Bereinigung, Qualitätsprüfungen, KPI-Layer. Pipelines, die täglich laufen und auffallen, wenn etwas fehlt.",
+      "c3.word": "Product",
+      "c3.title": "Anforderungen, die Teams bauen können",
+      "c3.text": "Fachbereich und Entwicklung zusammenbringen, priorisieren, abnehmen. Agile Lieferung mit klaren Schnittstellen.",
+      "c4.word": "Enable",
+      "c4.title": "Menschen, die es dann wirklich nutzen",
+      "c4.text": "Workshops, Copilot-Setup, Sprechstunden. Wissen, das im Arbeitsalltag hängen bleibt statt in der Folie.",
+
+      "voice.kicker": "In eigenen Worten",
+      "voice.title": "Wofür ich morgens aufstehe.",
+      "voice.sub": "Zwei Sätze, die meine Arbeit zusammenfassen.",
+      "voice1.quote": "„End-to-End denken und KI dafür einsetzen ist meine beste Errungenschaft.“",
+      "voice1.meta": "KI als Weg von der Rückmeldung zur besseren Anwendung.",
+      "voice2.quote": "„Datengetriebene Entscheidungen sind mein tägliches Brot.“",
+      "voice2.meta": "Mein Anspruch an Analysen: eine Entscheidung tragen.",
+
+      "skills.kicker": "Skills",
+      "skills.title": "Womit ich arbeite.",
+      "skills.sub": "Nach Bereichen sortiert, ohne Selbstbewertung.",
+      "s1.title": "AI & GenAI",
+      "s2.title": "Data & Analytics",
+      "s3.title": "Software & Cloud",
+      "s4.title": "Methoden & Testing",
+
+      "timeline.kicker": "Stationen",
+      "timeline.title": "Die Fakten zum Werdegang.",
+      "timeline.sub": "Von der Ausbildung bis zur aktuellen Rolle.",
+      "t1.period": "05/2023 – heute",
+      "t1.role": "Data Analyst & AI Expert",
+      "t1.company": "BMW Group · München",
+      "t1.text": "GenAI, Datenpipelines und Enablement für Analytics und Vertrieb.",
+      "t2.period": "12/2020 – 04/2023",
+      "t2.role": "IT Specialist, IT Product Owner MINI Web Platforms",
+      "t2.company": "BMW Group / BMW Bank · München",
+      "t2.text": "Webplattformen, abteilungsübergreifende Anforderungen, Dienstleistersteuerung.",
+      "t3.period": "09/2017 – 11/2020",
+      "t3.role": "IT Specialist, Software Engineering / DevOps",
+      "t3.company": "BMW Bank · München",
+      "t3.text": "Kundenportal, Java-EE-Backend, CI/CD und Container.",
+      "t4.period": "01/2017 – 09/2017",
+      "t4.role": "Information Management Officer",
+      "t4.company": "LDBV · München",
+      "t4.text": "ITIL-v4-Prozessarchitektur für Incident, Problem und Change.",
+      "t5.period": "11/2015 – 11/2016",
+      "t5.role": "IT Consultant, SharePoint & Prozessautomatisierung",
+      "t5.company": "KompTime (Einsatz bei Siemens AG) · München",
+      "t5.text": "Prozessautomatisierung mit SharePoint, Web-Apps mit AngularJS.",
+      "t6.period": "04/2012 – 10/2015",
+      "t6.role": "IT Consultant",
+      "t6.company": "MVI SOLVE-IT · München",
+      "t6.text": "Automotive-IT, fachliche Teamführung, Angebote und Preisverhandlungen.",
+
+      "edu.title": "Ausbildung & Zertifikate",
+      "edu1.name": "MBA IT Management",
+      "edu1.meta": "Technische Hochschule Ingolstadt · 2013–2015, berufsbegleitend",
+      "edu2.name": "B.Sc. Wirtschaftsinformatik",
+      "edu2.meta": "TH Nürnberg Georg Simon Ohm · 2007–2012",
+      "edu3.name": "Fachinformatiker Systemintegration",
+      "edu3.meta": "Deutsche Telekom AG · 2002–2005",
+      "edu4.name": "ITIL v4 Foundation · Gallup CliftonStrengths",
+      "edu4.meta": "Zertifizierungen",
+
+      "faq.kicker": "FAQ",
+      "faq.title": "Häufige Fragen.",
+      "faq.sub": "Kurz und direkt.",
+      "faq.q1": "Ab wann bist du verfügbar?",
+      "faq.a1": "Ab 01.04.2027. Bis dahin bin ich bei der BMW Group angestellt.",
+      "faq.q2": "Kommst du für einen Umzug in die Schweiz?",
+      "faq.a2": "Ja. München, Nürnberg, Schweiz und Liechtenstein passen. Kanada, Norwegen und Schweden sind ebenfalls möglich.",
+      "faq.q3": "Welche Sprachen sprichst du?",
+      "faq.a3": "Deutsch als Muttersprache, Englisch auf C1-Niveau, business fluent.",
+      "faq.q4": "Zeigst du Arbeitsproben?",
+      "faq.a4": "Zu internen Systemen darf ich keine Details oder Screenshots zeigen. Über Arbeitsweise und Architektur spreche ich gern im Gespräch.",
+      "faq.q5": "Wie arbeitest du?",
+      "faq.a5": "Anforderung klären, klein bauen, messen, dann ausrollen. Ich bleibe dran, bis es im Alltag funktioniert.",
+      "faq.q6": "Remote, hybrid oder vor Ort?",
+      "faq.a6": "Alles möglich. Ich habe vor Ort gearbeitet und verteilte Teams sowie externe Dienstleister gesteuert.",
+
+      "contact.kicker": "Kontakt",
+      "contact.title": "Diese Seite gehört<br><em>zum Lebenslauf.</em>",
+      "contact.sub": "Die Seite erg\u00e4nzt den Lebenslauf um Haltung, Schwerpunkte und Werdegang.",
+      "contact.email": "E-Mail",
+      "contact.phone": "Telefon",
+      "contact.linkedin": "LinkedIn",
+      "contact.note": "München · verfügbar ab 01.04.2027 · Deutsch und Englisch",
+
+      "footer.copy": "© 2026 Tobias Burkard · Pitch CV",
+      "footer.facts": "Faktenstand: 12/2026",
+      "footer.top": "Nach oben"
+    },
+
+    en: {
+      "nav.profile": "Profile",
+      "nav.ascent": "Career",
+      "nav.work": "Focus",
+      "nav.skills": "Skills",
+      "nav.faq": "FAQ",
+      "nav.cta": "Contact",
+      "nav.lang": "Language",
+
+      "hero.badge": "Munich · available from 1 April 2027 · open to Switzerland",
+      "hero.kicker": "Pitch CV · Software & AI",
+      "hero.role": "Software & AI Engineer",
+      "hero.tagline": "Software that carries the everyday.",
+      "hero.sub": "13+ years in IT: 3.5 years in external consulting, 9.5 years at BMW Group and BMW Bank. Underneath sits a 6-year software engineering foundation. Today I connect the business, data and AI — from the first requirement to operations.",
+      "hero.cta1": "Focus areas",
+      "hero.cta2": "Get in touch",
+
+      "profile.kicker": "Short profile",
+      "profile.title": "How I work.",
+      "profile.sub": "Four things that come back in every project.",
+      "profile.role": "Software & AI · Munich",
+      "profile.photoAlt": "Portrait of Tobias Burkard",
+
+      "radar.kicker": "Profile by requirement",
+      "radar.title": "The spider-web view.",
+      "radar.sub": "Indicative values, not certificates. The view changes on its own — or pick the requirement.",
+      "radar.controlsLabel": "Pick the requirement",
+      "radar.svgLabel": "Radar chart: software profile",
+      "radar.ai": "AI & GenAI",
+      "radar.data": "Data & Analytics",
+      "radar.product": "Product & Delivery",
+      "radar.consulting": "Consulting & Enablement",
+      "axis.sw": "Software Engineering",
+      "axis.data": "Data-driven decisions",
+      "axis.customer": "Customer & domain",
+      "axis.product": "Product improvement",
+      "axis.enablement": "Enablement & training",
+      "axis.ai": "From idea to solution",
+      "axis.auto": "Everyday acceleration",
+
+      "p1.title": "Requirement, code, operations",
+      "p1.text": "I clarify with the business what is needed, build the solution and keep it running. One person across the whole chain, from the workshop to operations.",
+      "p2.title": "Quality with a benchmark",
+      "p2.text": "Nothing goes live before it is measured. I build the yardstick that every model and every analysis has to hold up against.",
+      "p3.title": "Bringing people along",
+      "p3.text": "New tools only work once people use them. I explain, support and stay available — after the rollout too.",
+      "p4.title": "Data and software together",
+      "p4.text": "Data pipelines and applications are one system to me. I have built both and speak to both teams on eye level.",
+
+      "ascent.m1.year": "2002–2012",
+      "ascent.m1.title": "Foundation",
+      "ascent.m1.text": "Apprenticeship as an IT specialist, subject-linked A-levels, business information systems degree. First steps in web and CRM.",
+      "ascent.m2.year": "2012–2017",
+      "ascent.m2.title": "Consulting",
+      "ascent.m2.text": "External consulting in automotive IT: requirements, process automation, IT service processes. First functional team lead.",
+      "ascent.m3.year": "2017–2020",
+      "ascent.m3.title": "Software engineering",
+      "ascent.m3.text": "Customer portal in banking: Java EE backend, CI/CD, containers, rollouts to several markets.",
+      "ascent.m4.year": "2020–2023",
+      "ascent.m4.title": "Product ownership",
+      "ascent.m4.text": "Web platforms: requirements across departments, vendor steering, frontend modernisation.",
+      "ascent.m5.year": "2023–today",
+      "ascent.m5.title": "Data & AI",
+      "ascent.m5.text": "GenAI from idea to operations, data pipelines underneath, enablement for the business.",
+      "ascent.m6.year": "2027",
+      "ascent.m6.title": "Next step",
+      "ascent.m6.text": "Available from 1 April 2027. Munich, Nuremberg, Switzerland and Liechtenstein all work.",
+
+      "work.kicker": "Focus areas",
+      "work.title": "What I build.",
+      "work.sub": "Four fields I call home.",
+
+      "c1.word": "GenAI",
+      "c1.title": "AI applications that hold up in daily work",
+      "c1.text": "Language models wired up properly, with clear boundaries and a yardstick before anything goes live. From the idea to operations.",
+      "c2.word": "Data",
+      "c2.title": "The data lines under the decisions",
+      "c2.text": "Ingestion, cleansing, quality checks, KPI layer. Pipelines that run daily and make noise when something is missing.",
+      "c3.word": "Product",
+      "c3.title": "Requirements teams can actually build",
+      "c3.text": "Bringing business and engineering together, prioritising, signing off. Agile delivery with clean interfaces.",
+      "c4.word": "Enable",
+      "c4.title": "People who then really use it",
+      "c4.text": "Workshops, Copilot setup, office hours. Knowledge that sticks in daily work instead of in a slide.",
+
+      "voice.kicker": "In my own words",
+      "voice.title": "What gets me up in the morning.",
+      "voice.sub": "Two sentences that sum up my work.",
+      "voice1.quote": "“End-to-end thinking, with AI turning customer signals into decisions and app improvements, is the achievement I am proudest of.”",
+      "voice1.meta": "AI as the path from feedback to a better application.",
+      "voice2.quote": "“Data-driven decisions are my daily bread.”",
+      "voice2.meta": "My standard for an analysis: it carries a decision.",
+
+      "skills.kicker": "Skills",
+      "skills.title": "What I work with.",
+      "skills.sub": "Sorted by area, without self-scoring.",
+      "s1.title": "AI & GenAI",
+      "s2.title": "Data & Analytics",
+      "s3.title": "Software & Cloud",
+      "s4.title": "Methods & testing",
+
+      "timeline.kicker": "Stations",
+      "timeline.title": "The facts of the career.",
+      "timeline.sub": "From the apprenticeship to the current role.",
+      "t1.period": "05/2023 – present",
+      "t1.role": "Data Analyst & AI Expert",
+      "t1.company": "BMW Group · Munich",
+      "t1.text": "GenAI, data pipelines and enablement for analytics and sales.",
+      "t2.period": "12/2020 – 04/2023",
+      "t2.role": "IT Specialist, IT Product Owner MINI Web Platforms",
+      "t2.company": "BMW Group / BMW Bank · Munich",
+      "t2.text": "Web platforms, cross-department requirements, vendor steering.",
+      "t3.period": "09/2017 – 11/2020",
+      "t3.role": "IT Specialist, Software Engineering / DevOps",
+      "t3.company": "BMW Bank · Munich",
+      "t3.text": "Customer portal, Java EE backend, CI/CD and containers.",
+      "t4.period": "01/2017 – 09/2017",
+      "t4.role": "Information Management Officer",
+      "t4.company": "LDBV · Munich",
+      "t4.text": "ITIL v4 process architecture for incident, problem and change management.",
+      "t5.period": "11/2015 – 11/2016",
+      "t5.role": "IT Consultant, SharePoint & Process Automation",
+      "t5.company": "KompTime (assignment at Siemens AG) · Munich",
+      "t5.text": "Process automation with SharePoint, web apps with AngularJS.",
+      "t6.period": "04/2012 – 10/2015",
+      "t6.role": "IT Consultant",
+      "t6.company": "MVI SOLVE-IT · Munich",
+      "t6.text": "Automotive IT, functional team lead, proposals and price negotiations.",
+
+      "edu.title": "Education & certifications",
+      "edu1.name": "MBA IT Management",
+      "edu1.meta": "Technische Hochschule Ingolstadt · 2013–2015, part-time",
+      "edu2.name": "B.Sc. Business Information Systems",
+      "edu2.meta": "TH Nürnberg Georg Simon Ohm · 2007–2012",
+      "edu3.name": "IT Specialist for System Integration",
+      "edu3.meta": "Deutsche Telekom AG · 2002–2005",
+      "edu4.name": "ITIL v4 Foundation · Gallup CliftonStrengths",
+      "edu4.meta": "Certifications",
+
+      "faq.kicker": "FAQ",
+      "faq.title": "Frequent questions.",
+      "faq.sub": "Short and direct.",
+      "faq.q1": "When are you available?",
+      "faq.a1": "From 1 April 2027. Until then I am employed at BMW Group.",
+      "faq.q2": "Would you relocate to Switzerland?",
+      "faq.a2": "Yes. Munich, Nuremberg, Switzerland and Liechtenstein all work. Canada, Norway and Sweden are possible too.",
+      "faq.q3": "Which languages do you speak?",
+      "faq.a3": "German as my native language, English at C1, business fluent.",
+      "faq.q4": "Can I see work samples?",
+      "faq.a4": "I cannot show details or screenshots of internal systems. I am happy to talk through how I work and the architecture in person.",
+      "faq.q5": "How do you work?",
+      "faq.a5": "Clarify the requirement, build small, measure, then roll out. I stay until it works in daily life.",
+      "faq.q6": "Remote, hybrid or on-site?",
+      "faq.a6": "All of it. I have worked on-site and steered distributed teams and external vendors.",
+
+      "contact.kicker": "Contact",
+      "contact.title": "This page belongs<br><em>to the CV.</em>",
+      "contact.sub": "The page adds attitude, focus areas and career to the CV.",
+      "contact.email": "Email",
+      "contact.phone": "Phone",
+      "contact.linkedin": "LinkedIn",
+      "contact.note": "Munich · available from 1 April 2027 · German and English",
+
+      "footer.copy": "© 2026 Tobias Burkard · Pitch CV",
+      "footer.facts": "Facts as of 12/2026",
+      "footer.top": "Back to top"
+    }
+  };
+
+  var META = {
+    de: {
+      title: "Tobias Burkard · Software & AI Engineer (Pitch CV)",
+      description: "Pitch CV von Tobias Burkard: Software Engineering, Data Engineering und GenAI. Schwerpunkte, Werdegang und Kontakt."
+    },
+    en: {
+      title: "Tobias Burkard · Software & AI Engineer (Pitch CV)",
+      description: "Pitch CV of Tobias Burkard: software engineering, data engineering and GenAI. Focus areas, career and contact."
+    }
+  };
+
+  var STORAGE_KEY = "pitch-cv-lang";
+  var current = "de";
+
+  function apply(lang) {
+    if (!COPY[lang]) lang = "de";
+    current = lang;
+    var d = COPY[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var val = d[el.getAttribute("data-i18n")];
+      if (val != null) el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var val = d[el.getAttribute("data-i18n-html")];
+      if (val != null) el.innerHTML = val;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var val = d[el.getAttribute("data-i18n-aria")];
+      if (val != null) el.setAttribute("aria-label", val);
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var val = d[el.getAttribute("data-i18n-alt")];
+      if (val != null) el.setAttribute("alt", val);
+    });
+
+    if (META[lang]) {
+      document.title = META[lang].title;
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", META[lang].description);
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      var on = btn.getAttribute("data-set-lang") === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* private mode */ }
+
+    document.dispatchEvent(new CustomEvent("pitch:lang", { detail: { lang: lang } }));
+  }
+
+  function initialLang() {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q && COPY[q]) return q;
+    } catch (e) { /* old browser */ }
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && COPY[saved]) return saved;
+    } catch (e) { /* private mode */ }
+    var def = (window.PITCH_CV && window.PITCH_CV.defaultLang) || "de";
+    return COPY[def] ? def : "de";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-set-lang]") : null;
+    if (!btn) return;
+    apply(btn.getAttribute("data-set-lang"));
+  });
+
+  window.pitchI18n = {
+    apply: apply,
+    t: function (key) { return (COPY[current] && COPY[current][key]) || ""; },
+    get lang() { return current; }
+  };
+
+  apply(initialLang());
+})();

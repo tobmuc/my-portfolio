@@ -100,14 +100,6 @@
       "voice2.quote": "„Datengetriebene Entscheidungen sind mein tägliches Brot.“",
       "voice2.meta": "Mein Anspruch an Analysen: eine Entscheidung tragen.",
 
-      "skills.kicker": "Skills",
-      "skills.title": "Womit ich arbeite.",
-      "skills.sub": "Nach Bereichen sortiert, ohne Selbstbewertung.",
-      "s1.title": "AI & GenAI",
-      "s2.title": "Data & Analytics",
-      "s3.title": "Software & Cloud",
-      "s4.title": "Methoden & Testing",
-
       "timeline.kicker": "Stationen",
       "timeline.title": "Die Fakten zum Werdegang.",
       "timeline.sub": "Von der Ausbildung bis zur aktuellen Rolle.",
@@ -171,7 +163,70 @@
 
       "footer.copy": "© 2026 Tobias Burkard · Pitch CV",
       "footer.facts": "Faktenstand: 12/2026",
-      "footer.top": "Nach oben"
+      "footer.top": "Nach oben",
+
+      "boot.skip": "Überspringen — Klick, Taste oder Scroll",
+      "boot.l1": "TB/OS v13 — pitch-cv bootet …",
+      "boot.l2": "> mounting /career/2002–2026",
+      "boot.l3": "> loading 13+ Jahre IT",
+      "boot.l4": "> radar kalibriert … online",
+      "boot.l5": "> genai-pipeline … ready",
+      "boot.l6": "> welcome, explorer.",
+
+      "nav.resume": "CV",
+      "nav.cmdk": "⌘K — Befehle",
+
+      "cmdk.label": "Befehlspalette",
+      "cmdk.placeholder": "Befehl oder Abschnitt …",
+      "cmdk.foot": "↑↓ wählen · ⏎ ausführen · esc schließen",
+      "cmdk.empty": "Nichts gefunden.",
+      "cmdk.sec.goto": "Springen zu",
+      "cmdk.sec.act": "Aktionen",
+      "cmdk.cmd.profile": "Profil",
+      "cmdk.cmd.radar": "Radar",
+      "cmdk.cmd.ascent": "Werdegang",
+      "cmdk.cmd.work": "Schwerpunkte",
+      "cmdk.cmd.voices": "In eigenen Worten",
+      "cmdk.cmd.skills": "Skill-Baum",
+      "cmdk.cmd.timeline": "Stationen",
+      "cmdk.cmd.faq": "FAQ",
+      "cmdk.cmd.contact": "Kontakt",
+      "cmdk.cmd.emailOpen": "E-Mail öffnen",
+      "cmdk.cmd.emailCopy": "E-Mail-Adresse kopieren",
+      "cmdk.cmd.linkedin": "LinkedIn öffnen",
+      "cmdk.cmd.lang": "Sprache wechseln (DE/EN)",
+      "cmdk.cmd.resume": "Klassisches CV (druckbar)",
+      "cmdk.cmd.radarAi": "Radar: AI & GenAI",
+      "cmdk.cmd.radarData": "Radar: Data & Analytics",
+      "cmdk.cmd.radarProduct": "Radar: Product & Delivery",
+      "cmdk.cmd.radarConsulting": "Radar: Consulting & Enablement",
+      "cmdk.cmd.hire": "hire --tobias",
+      "cmdk.hireToast": "Gute Wahl — hier entlang zum Kontakt.",
+
+      "tree.kicker": "Skill-Baum",
+      "tree.title": "13+ Jahre als verzweigtes System.",
+      "tree.sub": "Hover einen Satelliten für Details — ein Klick auf einen Ast stellt das Radar oben um.",
+      "tree.root": "13+ Jahre",
+      "tree.c.ai": "AI & GenAI",
+      "tree.c.data": "Data & Analytics",
+      "tree.c.sw": "Software & Cloud",
+      "tree.c.methods": "Methoden & Testing",
+      "tree.panel.hint": "Ast wählen für Details",
+      "tree.panel.ai": "Sprachmodelle sauber angebunden, mit klaren Grenzen und Prüfmaßstab — von der Idee bis in den Betrieb.",
+      "tree.panel.data": "Pipelines, die täglich laufen: Ingestion, Bereinigung, Qualitätsprüfungen, KPI-Layer.",
+      "tree.panel.sw": "Vom Java-EE-Backend bis zur Cloud: APIs, Container, CI/CD, Rollouts in mehrere Märkte.",
+      "tree.panel.methods": "Anforderung klären, klein bauen, messen, ausrollen — Scrum, Kanban, ITIL, DSGVO.",
+      "tree.goRadar": "Zum Radar",
+
+      "alt.label": "Höhenmeter",
+
+      "contact.term.cmd": "tobias --contact --now",
+      "contact.term.l1": "email      tobias.muenchen@gmail.com",
+      "contact.term.l2": "linkedin   /in/tobias-your-new-ai-expert",
+      "contact.term.l3": "status     verfügbar ab 01.04.2027",
+      "contact.copy": "kopieren",
+      "contact.copied": "kopiert ✓",
+      "contact.term.note": "Antwort in der Regel innerhalb von 24 Stunden."
     },
 
     en: {
@@ -267,14 +322,6 @@
       "voice2.quote": "“Data-driven decisions are my daily bread.”",
       "voice2.meta": "My standard for an analysis: it carries a decision.",
 
-      "skills.kicker": "Skills",
-      "skills.title": "What I work with.",
-      "skills.sub": "Sorted by area, without self-scoring.",
-      "s1.title": "AI & GenAI",
-      "s2.title": "Data & Analytics",
-      "s3.title": "Software & Cloud",
-      "s4.title": "Methods & testing",
-
       "timeline.kicker": "Stations",
       "timeline.title": "The facts of the career.",
       "timeline.sub": "From the apprenticeship to the current role.",
@@ -338,7 +385,66 @@
 
       "footer.copy": "© 2026 Tobias Burkard · Pitch CV",
       "footer.facts": "Facts as of 12/2026",
-      "footer.top": "Back to top"
+      "footer.top": "Back to top",
+
+      "boot.skip": "Skip — click, key or scroll",
+      "boot.l1": "TB/OS v13 — booting pitch-cv …",
+      "boot.l2": "> mounting /career/2002–2026",
+      "boot.l3": "> loading 13+ years of IT",
+      "boot.l4": "> radar calibrated … online",
+      "boot.l5": "> genai pipeline … ready",
+      "boot.l6": "> welcome, explorer.",
+
+      "nav.resume": "CV",
+      "nav.cmdk": "⌘K — Commands",
+
+      "cmdk.label": "Command palette",
+      "cmdk.placeholder": "Type a command or section …",
+      "cmdk.foot": "↑↓ choose · ⏎ run · esc close",
+      "cmdk.empty": "Nothing found.",
+      "cmdk.sec.goto": "Jump to",
+      "cmdk.sec.act": "Actions",
+      "cmdk.cmd.profile": "Profile",
+      "cmdk.cmd.radar": "Radar",
+      "cmdk.cmd.ascent": "Career",
+      "cmdk.cmd.work": "Focus areas",
+      "cmdk.cmd.voices": "In my own words",
+      "cmdk.cmd.skills": "Skill tree",
+      "cmdk.cmd.timeline": "Stations",
+      "cmdk.cmd.faq": "FAQ",
+      "cmdk.cmd.contact": "Contact",
+      "cmdk.cmd.emailOpen": "Open email",
+      "cmdk.cmd.emailCopy": "Copy email address",
+      "cmdk.cmd.linkedin": "Open LinkedIn",
+      "cmdk.cmd.lang": "Switch language (DE/EN)",
+      "cmdk.cmd.resume": "Classic CV (printable)",
+      "cmdk.cmd.radarAi": "Radar: AI & GenAI",
+      "cmdk.cmd.radarData": "Radar: Data & Analytics",
+      "cmdk.cmd.radarProduct": "Radar: Product & Delivery",
+      "cmdk.cmd.radarConsulting": "Radar: Consulting & Enablement",
+      "cmdk.cmd.hire": "hire --tobias",
+      "cmdk.hireToast": "Good call — this way to contact.",
+
+      "tree.kicker": "Skill tree",
+      "tree.title": "13+ years as a branching system.",
+      "tree.sub": "Hover a satellite for details — click a branch to retune the radar above.",
+      "tree.root": "13+ years",
+      "tree.c.ai": "AI & GenAI",
+      "tree.c.data": "Data & Analytics",
+      "tree.c.sw": "Software & Cloud",
+      "tree.c.methods": "Methods & Testing",
+      "tree.panel.hint": "Pick a branch for details",
+      "tree.panel.ai": "Language models wired up properly, with clear boundaries and a yardstick — from idea to operations.",
+      "tree.panel.data": "Pipelines that run daily: ingestion, cleansing, quality checks, KPI layer.",
+      "tree.panel.sw": "From Java EE backend to cloud: APIs, containers, CI/CD, rollouts across markets.",
+      "tree.panel.methods": "Clarify the requirement, build small, measure, roll out — Scrum, Kanban, ITIL, GDPR.",
+      "tree.goRadar": "Go to radar",
+
+      "alt.label": "Altimeter",
+
+      "contact.term.note": "I usually reply within 24 hours.",
+      "contact.copy": "copy",
+      "contact.copied": "copied ✓"
     }
   };
 
@@ -379,6 +485,10 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       var val = d[el.getAttribute("data-i18n-alt")];
       if (val != null) el.setAttribute("alt", val);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var val = d[el.getAttribute("data-i18n-ph")];
+      if (val != null) el.setAttribute("placeholder", val);
     });
 
     if (META[lang]) {

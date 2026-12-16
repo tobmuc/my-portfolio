@@ -20,7 +20,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ff7a59' text-anchor='middle'%3ETB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -36,6 +36,26 @@
   </script>
 </head>
 <body>
+
+  <!-- ══════════ BOOT ══════════ -->
+  <div id="boot" aria-hidden="true">
+    <pre class="boot-lines" id="bootLines"></pre>
+    <div class="boot-skip" id="bootSkip" data-i18n="boot.skip">Überspringen — Klick, Taste oder Scroll</div>
+  </div>
+
+  <!-- ══════════ COMMAND PALETTE ══════════ -->
+  <div id="cmdk" class="cmdk" hidden role="dialog" aria-modal="true" data-i18n-aria="cmdk.label" aria-label="Befehlspalette">
+    <div class="cmdk-box">
+      <div class="cmdk-input-row">
+        <span class="cmdk-prompt">&gt;</span>
+        <input id="cmdkInput" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="cmdk.placeholder" placeholder="Befehl oder Abschnitt …">
+      </div>
+      <ul id="cmdkList" class="cmdk-list" role="listbox"></ul>
+      <div class="cmdk-foot" data-i18n="cmdk.foot">↑↓ wählen · ⏎ ausführen · esc schließen</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="grade-shift" aria-hidden="true">
@@ -59,6 +79,8 @@
         <button type="button" data-set-lang="de" class="active" aria-pressed="true">DE</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="cmdk-btn" id="cmdkBtn" data-i18n-aria="nav.cmdk" aria-label="Befehle" title="⌘K">⌘K</button>
+      <a href="resume.html" class="btn btn-ghost btn-sm" data-i18n="nav.resume">CV</a>
       <a href="#contact" class="btn btn-primary btn-sm" data-i18n="nav.cta">Kontakt</a>
     </div>
   </header>
@@ -147,7 +169,7 @@
       <div class="section-head">
         <p class="kicker reveal" data-i18n="radar.kicker">Profil je nach Anforderung</p>
         <h2 class="section-title reveal" style="--d:.08s" data-i18n="radar.title">Die Spinnenweb-Sicht.</h2>
-        <p class="section-sub reveal" style="--d:.16s" data-i18n="radar.sub">Richtwerte, keine Zertifikate. Wähle die Anforderung — die Punkte wandern.</p>
+        <p class="section-sub reveal" style="--d:.16s" data-i18n="radar.sub">Richtwerte, keine Zertifikate. Die Sicht wechselt von selbst — oder wähle die Anforderung.</p>
       </div>
 
       <div class="radar-panel reveal" style="--d:.2s">
@@ -214,6 +236,12 @@
           <div class="zoom-rail" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
+
+          <div class="altimeter" id="altimeter" aria-hidden="true">
+            <span class="alt-label" data-i18n="alt.label">Höhenmeter</span>
+            <div class="alt-track"><div class="alt-marker" id="altMarker"></div></div>
+            <span class="alt-read"><b id="altYear">2002</b><i id="altM">850 m</i></span>
+          </div>
         </div>
       </div>
     </section>
@@ -277,42 +305,22 @@
       </div>
     </section>
 
-    <!-- ══════════ SKILLS ══════════ -->
-    <section class="skills" id="skills">
+    <!-- ══════════ SKILL TREE ══════════ -->
+    <section class="skills tree-section" id="skills">
       <div class="section-head">
-        <p class="kicker reveal" data-i18n="skills.kicker">Skills</p>
-        <h2 class="section-title reveal" style="--d:.08s" data-i18n="skills.title">Womit ich arbeite.</h2>
-        <p class="section-sub reveal" style="--d:.16s" data-i18n="skills.sub">Nach Bereichen sortiert, ohne Selbstbewertung.</p>
+        <p class="kicker reveal" data-i18n="tree.kicker">Skill-Baum</p>
+        <h2 class="section-title reveal" style="--d:.08s" data-i18n="tree.title">13+ Jahre als verzweigtes System.</h2>
+        <p class="section-sub reveal" style="--d:.16s" data-i18n="tree.sub">Hover einen Satelliten für Details — ein Klick auf einen Ast stellt das Radar oben um.</p>
       </div>
 
-      <div class="skill-grid">
-        <article class="skill-card reveal" style="--d:0s">
-          <h3 data-i18n="s1.title">AI &amp; GenAI</h3>
-          <ul class="chips">
-            <li>LLM classification</li><li>RAG</li><li>evaluation</li><li>prompt engineering</li><li>agent skills</li><li>sub-agents</li><li>MCP</li><li>Azure OpenAI</li><li>Claude</li><li>Gemini</li><li>GitHub Copilot</li>
-          </ul>
-        </article>
-
-        <article class="skill-card reveal" style="--d:.08s">
-          <h3 data-i18n="s2.title">Data &amp; Analytics</h3>
-          <ul class="chips">
-            <li>Python</li><li>SQL</li><li>PySpark</li><li>Apache Spark</li><li>Delta Lake</li><li>Parquet</li><li>AWS Glue</li><li>S3</li><li>Databricks</li><li>Athena</li><li>Power BI</li><li>Microsoft Fabric</li><li>Snowflake</li><li>Palantir Foundry</li><li>MongoDB</li>
-          </ul>
-        </article>
-
-        <article class="skill-card reveal" style="--d:.16s">
-          <h3 data-i18n="s3.title">Software &amp; Cloud</h3>
-          <ul class="chips">
-            <li>Java EE</li><li>TypeScript</li><li>JavaScript</li><li>React</li><li>AngularJS</li><li>REST APIs</li><li>microservices</li><li>Jenkins</li><li>OpenShift</li><li>Kubernetes</li><li>Terraform</li><li>AWS</li><li>Azure</li><li>AEM</li>
-          </ul>
-        </article>
-
-        <article class="skill-card reveal" style="--d:.24s">
-          <h3 data-i18n="s4.title">Methoden &amp; Testing</h3>
-          <ul class="chips">
-            <li>requirements engineering</li><li>business analysis</li><li>IT product ownership</li><li>Scrum</li><li>Kanban</li><li>Jira</li><li>Confluence</li><li>ITIL v4</li><li>GDPR</li><li>Playwright</li><li>Selenium</li><li>Xray</li><li>Power Automate</li>
-          </ul>
-        </article>
+      <div class="tree-wrap reveal" style="--d:.2s">
+        <svg class="tree-svg" id="treeSvg" viewBox="0 0 920 610" role="img" aria-label="Skill-Baum"></svg>
+        <aside class="tree-panel" id="treePanel">
+          <h3 id="treePanelTitle" data-i18n="tree.panel.hint">Ast wählen für Details</h3>
+          <p id="treePanelText"></p>
+          <ul class="chips" id="treePanelChips"></ul>
+          <button type="button" class="btn btn-ghost btn-sm" id="treeGoRadar" data-i18n="tree.goRadar" hidden>Zum Radar</button>
+        </aside>
       </div>
     </section>
 
@@ -447,7 +455,17 @@
         <h2 class="final-title reveal" style="--d:.08s" data-i18n-html="contact.title">Lass uns<br><em>kurz sprechen.</em></h2>
         <p class="contact-sub reveal" style="--d:.16s" data-i18n="contact.sub">Ob Stelle, Projekt oder erst mal ein Gespräch: Schreib mir — ich melde mich.</p>
 
-        <div class="contact-links reveal" style="--d:.24s">
+        <div class="term reveal" style="--d:.22s" id="term">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>tobias — shell</span></div>
+          <pre class="term-body" id="termBody"><span class="term-prompt">$ </span><span id="termCmd"></span><span class="term-caret" aria-hidden="true"></span></pre>
+          <div class="term-out" id="termOut" hidden>
+            <div class="term-line"><span class="term-key">email</span><span class="term-val">tobias.muenchen@gmail.com</span><button type="button" class="term-copy" data-copy="tobias.muenchen@gmail.com" data-i18n="contact.copy">kopieren</button></div>
+            <div class="term-line"><span class="term-key">linkedin</span><a class="term-val" href="https://www.linkedin.com/in/tobias-your-new-ai-expert" target="_blank" rel="noopener">/in/tobias-your-new-ai-expert</a><button type="button" class="term-copy" data-copy="https://www.linkedin.com/in/tobias-your-new-ai-expert" data-i18n="contact.copy">kopieren</button></div>
+            <div class="term-line term-note" data-i18n="contact.term.note">Antwort in der Regel innerhalb von 24 Stunden.</div>
+          </div>
+        </div>
+
+        <div class="contact-links reveal" style="--d:.3s">
           <a href="mailto:tobias.muenchen@gmail.com?subject=Pitch%20CV" class="contact-link contact-link-primary">
             <span class="contact-label" data-i18n="contact.email">E-Mail schreiben</span>
             <span class="contact-value">tobias.muenchen@gmail.com</span>
@@ -458,7 +476,7 @@
           </a>
         </div>
 
-        <p class="final-note reveal" style="--d:.32s" data-i18n="contact.note">München · verfügbar ab 01.04.2027 · Deutsch und Englisch</p>
+        <p class="final-note reveal" style="--d:.38s" data-i18n="contact.note">München · verfügbar ab 01.04.2027 · Deutsch und Englisch</p>
       </div>
     </section>
 
@@ -468,6 +486,7 @@
     <span data-i18n="footer.copy">© 2026 Tobias Burkard · Pitch CV</span>
     <span class="footer-links">
       <span data-i18n="footer.facts">Faktenstand: 12/2026</span>
+      <a href="resume.html" data-i18n="nav.resume">CV</a>
       <a href="#top" data-i18n="footer.top">Nach oben</a>
     </span>
   </footer>

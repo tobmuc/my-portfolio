@@ -380,6 +380,8 @@
       pills.forEach(function (q) { q.classList.toggle("active", q.getAttribute("data-radar") === key); });
       animateTo(key);
     }
+    /* exposed so the ⌘K palette and the skill tree can retune the radar */
+    window.__pitchRadar = selectScenario;
 
     var autoTimer = null, autoIdx = 0, userTook = false;
     function autoStep() {
@@ -442,4 +444,331 @@
       }
     });
   });
+
+  /* ─────────── 7) TB/OS: boot, ⌘K palette, skill tree, altimeter, terminal ─────────── */
+  function T(key) { return (window.pitchI18n && window.pitchI18n.t) ? window.pitchI18n.t(key) : key; }
+
+  /* ── 7a) Boot overlay: types a few lines, always skippable, once per session ── */
+  (function boot() {
+    var el = document.getElementById("boot");
+    if (!el) return;
+    if (reducedMotion || sessionStorage.getItem("tb-boot")) { el.remove(); return; }
+    var lines = ["boot.l1", "boot.l2", "boot.l3", "boot.l4", "boot.l5", "boot.l6"];
+    var out = document.getElementById("bootLines");
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      sessionStorage.setItem("tb-boot", "1");
+      el.classList.add("done");
+      setTimeout(function () { el.remove(); }, 600);
+    }
+    var i = 0;
+    var timer = setInterval(function () {
+      if (i >= lines.length) { clearInterval(timer); setTimeout(finish, 450); return; }
+      var div = document.createElement("div");
+      if (i === lines.length - 1) div.className = "dim";
+      div.textContent = T(lines[i]);
+      out.appendChild(div);
+      i++;
+    }, 170);
+    el.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: false });
+    addEventListener("wheel", finish, { passive: true });
+    addEventListener("touchmove", finish, { passive: true });
+  })();
+
+  /* ── 7b) Toast ── */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
+  }
+
+  /* ── 7c) ⌘K command palette ── */
+  (function cmdk() {
+    var wrap = document.getElementById("cmdk");
+    if (!wrap) return;
+    var input = document.getElementById("cmdkInput");
+    var list = document.getElementById("cmdkList");
+    var btn = document.getElementById("cmdkBtn");
+    var cfg = window.PITCH_CV || {};
+    var activeIdx = 0, flat = [];
+
+    function commands() {
+      return [
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.profile", run: function () { go("#profile"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.radar", run: function () { go("#radar"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.ascent", run: function () { go("#ascent"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.work", run: function () { go("#work"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.voices", run: function () { go("#voices"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.skills", run: function () { go("#skills"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.timeline", run: function () { go("#timeline"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.faq", run: function () { go("#faq"); } },
+        { sec: "cmdk.sec.goto", label: "cmdk.cmd.contact", run: function () { go("#contact"); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.emailOpen", run: function () { location.href = "mailto:" + (cfg.email || ""); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.emailCopy", run: function () { copyText(cfg.email || "", T("contact.copied")); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.linkedin", run: function () { window.open(cfg.linkedin || "", "_blank", "noopener"); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.lang", run: function () { document.querySelector("[data-set-lang='" + (document.documentElement.lang === "de" ? "en" : "de") + "']").click(); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.resume", run: function () { location.href = "resume.html"; } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.radarAi", run: function () { radarTo("ai"); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.radarData", run: function () { radarTo("data"); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.radarProduct", run: function () { radarTo("product"); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.radarConsulting", run: function () { radarTo("consulting"); } },
+        { sec: "cmdk.sec.act", label: "cmdk.cmd.hire", run: function () { close(); toast(T("cmdk.hireToast")); go("#contact"); } }
+      ];
+    }
+    function go(sel) { var t = document.querySelector(sel); if (t) t.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }); }
+    function radarTo(key) { if (window.__pitchRadar) window.__pitchRadar(key); go("#radar"); }
+    function copyText(txt, doneMsg) {
+      function ok() { toast(doneMsg || "copied"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok);
+      else ok();
+    }
+    function open() {
+      wrap.hidden = false;
+      input.value = "";
+      render();
+      setTimeout(function () { input.focus(); }, 30);
+    }
+    function close() { wrap.hidden = true; }
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      var cmds = commands();
+      var filtered = cmds.filter(function (c) {
+        return !q || T(c.label).toLowerCase().indexOf(q) !== -1 || T(c.sec).toLowerCase().indexOf(q) !== -1;
+      });
+      flat = filtered;
+      activeIdx = 0;
+      list.innerHTML = "";
+      if (!filtered.length) {
+        var li = document.createElement("li");
+        li.className = "cmdk-empty";
+        li.textContent = T("cmdk.empty");
+        list.appendChild(li);
+        return;
+      }
+      var lastSec = null;
+      filtered.forEach(function (c, i) {
+        if (c.sec !== lastSec) {
+          lastSec = c.sec;
+          var h = document.createElement("li");
+          h.className = "cmdk-sec";
+          h.textContent = T(c.sec);
+          list.appendChild(h);
+        }
+        var li = document.createElement("li");
+        li.className = "cmdk-item" + (i === activeIdx ? " active" : "");
+        li.setAttribute("role", "option");
+        var span = document.createElement("span");
+        span.textContent = T(c.label);
+        li.appendChild(span);
+        var k = document.createElement("span");
+        k.className = "cmdk-key";
+        k.textContent = c.label === "cmdk.cmd.hire" ? "⏎" : "";
+        li.appendChild(k);
+        li.addEventListener("click", function () { close(); c.run(); });
+        li.addEventListener("mousemove", function () { activeIdx = i; paint(); });
+        list.appendChild(li);
+      });
+    }
+    function paint() {
+      Array.prototype.forEach.call(list.querySelectorAll(".cmdk-item"), function (el, i) {
+        el.classList.toggle("active", i === activeIdx);
+      });
+    }
+    function onKey(e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); wrap.hidden ? open() : close(); return; }
+      if (wrap.hidden) return;
+      if (e.key === "Escape") { close(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); activeIdx = Math.min(flat.length - 1, activeIdx + 1); paint(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); paint(); }
+      else if (e.key === "Enter") { e.preventDefault(); if (flat[activeIdx]) { close(); flat[activeIdx].run(); } }
+    }
+    addEventListener("keydown", onKey);
+    input.addEventListener("input", render);
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
+    if (btn) btn.addEventListener("click", open);
+    document.addEventListener("pitch:lang", render);
+  })();
+
+  /* ── 7d) Skill tree (SVG, built from data; branch click retunes radar) ── */
+  (function skillTree() {
+    var svg = document.getElementById("treeSvg");
+    if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var clusters = [
+      { key: "ai", radar: "ai", cx: 430, cy: 100,  sats: ["LLM", "RAG", "MCP", "Evaluation", "Copilot", "Azure OpenAI"] },
+      { key: "data", radar: "data", cx: 430, cy: 245, sats: ["Python", "SQL", "PySpark", "Databricks", "Power BI", "S3"] },
+      { key: "sw", radar: "product", cx: 430, cy: 390, sats: ["Java EE", "TypeScript", "React", "REST", "Kubernetes", "Terraform"] },
+      { key: "methods", radar: "consulting", cx: 430, cy: 525, sats: ["Scrum", "Kanban", "ITIL v4", "Requirements", "Playwright", "GDPR"] }
+    ];
+    var ROOT = { x: 110, y: 315 };
+    var panelTitle = document.getElementById("treePanelTitle");
+    var panelText = document.getElementById("treePanelText");
+    var panelChips = document.getElementById("treePanelChips");
+    var goRadar = document.getElementById("treeGoRadar");
+    var currentCluster = null;
+
+    function el(name, attrs, parent) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function label(x, y, text, anchor) {
+      var t = el("text", { x: x, y: y, "text-anchor": anchor || "middle" }, svg);
+      t.textContent = text;
+      return t;
+    }
+    function curve(x1, y1, x2, y2) {
+      var mx = (x1 + x2) / 2;
+      return "M" + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2;
+    }
+
+    /* root */
+    var rootG = el("g", { "class": "tree-node root" }, svg);
+    el("circle", { cx: ROOT.x, cy: ROOT.y, r: 34 }, rootG);
+    var rt = el("text", { x: ROOT.x, y: ROOT.y + 4, "text-anchor": "middle" }, rootG);
+    rt.textContent = T("tree.root");
+
+    clusters.forEach(function (c) {
+      var edge = el("path", { "class": "tree-edge", d: curve(ROOT.x + 34, ROOT.y, c.cx - 52, c.cy) }, svg);
+      var g = el("g", { "class": "tree-node cluster", "data-key": c.key }, svg);
+      el("circle", { cx: c.cx, cy: c.cy, r: 46 }, g);
+      var t = el("text", { x: c.cx, y: c.cy + 4, "text-anchor": "middle" }, g);
+      t.textContent = T("tree.c." + c.key);
+      /* satellites fanned to the right of the cluster */
+      c.sats.forEach(function (s, i) {
+        var col = i % 2, row = Math.floor(i / 2) - 1;
+        var sx = c.cx + 128 + col * 96;
+        var sy = c.cy + row * 56;
+        var se = el("path", { "class": "tree-edge", d: curve(c.cx + 40, c.cy, sx, sy) }, svg);
+        var sg = el("g", { "class": "tree-node sat", "data-key": c.key, "data-sat": s }, svg);
+        el("circle", { cx: sx, cy: sy, r: 9 }, sg);
+        var st = el("text", { x: sx, y: sy + 22, "text-anchor": "middle" }, sg);
+        st.textContent = s;
+        sg.addEventListener("mouseenter", function () {
+          setHot(c.key, s);
+        });
+        sg.addEventListener("click", function () { selectCluster(c); });
+      });
+      g.addEventListener("mouseenter", function () { setHot(c.key, null); });
+      g.addEventListener("click", function () { selectCluster(c); });
+      c._g = g; c._edge = edge;
+    });
+
+    function setHot(key, sat) {
+      Array.prototype.forEach.call(svg.querySelectorAll(".tree-edge"), function (e) { e.classList.remove("hot"); });
+      Array.prototype.forEach.call(svg.querySelectorAll(".tree-node"), function (n) { n.classList.remove("hot"); });
+      var c = clusters.filter(function (x) { return x.key === key; })[0];
+      if (!c) return;
+      c._edge.classList.add("hot");
+      c._g.classList.add("hot");
+      Array.prototype.forEach.call(svg.querySelectorAll(".tree-node.sat"), function (n) {
+        if (n.getAttribute("data-key") === key && (!sat || n.getAttribute("data-sat") === sat)) n.classList.add("hot");
+      });
+    }
+    function selectCluster(c) {
+      currentCluster = c;
+      panelTitle.textContent = T("tree.c." + c.key);
+      panelText.textContent = T("tree.panel." + c.key);
+      panelChips.innerHTML = "";
+      c.sats.forEach(function (s) {
+        var li = document.createElement("li");
+        li.textContent = s;
+        panelChips.appendChild(li);
+      });
+      goRadar.hidden = false;
+      setHot(c.key, null);
+    }
+    goRadar.addEventListener("click", function () {
+      if (currentCluster && window.__pitchRadar) window.__pitchRadar(currentCluster.radar);
+      document.querySelector("#radar").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    });
+    document.addEventListener("pitch:lang", function () {
+      rt.textContent = T("tree.root");
+      clusters.forEach(function (c) {
+        c._g.querySelector("text").textContent = T("tree.c." + c.key);
+      });
+      if (currentCluster) {
+        panelTitle.textContent = T("tree.c." + currentCluster.key);
+        panelText.textContent = T("tree.panel." + currentCluster.key);
+      } else {
+        panelTitle.textContent = T("tree.panel.hint");
+      }
+    });
+    svg.addEventListener("mouseleave", function () {
+      Array.prototype.forEach.call(svg.querySelectorAll(".tree-edge"), function (e) { e.classList.remove("hot"); });
+      Array.prototype.forEach.call(svg.querySelectorAll(".tree-node"), function (n) { n.classList.remove("hot"); });
+    });
+  })();
+
+  /* ── 7e) Altimeter in the zoom scene (2002 = 850 m, 2027 = 2962 m Zugspitze) ── */
+  (function altimeter() {
+    var marker = document.getElementById("altMarker");
+    var yearEl = document.getElementById("altYear");
+    var mEl = document.getElementById("altM");
+    var scene = document.getElementById("ascent");
+    if (!marker || !scene) return;
+    function update() {
+      var rect = scene.getBoundingClientRect();
+      var vh = innerHeight;
+      var total = rect.height - vh;
+      var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+      var year = 2002 + p * 25;
+      var m = Math.round(850 + p * (2962 - 850));
+      marker.style.top = (p * 100) + "%";
+      yearEl.textContent = year < 2027 ? Math.round(year) : 2027;
+      mEl.textContent = m.toLocaleString("de-DE") + " m";
+    }
+    addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+    update();
+    document.addEventListener("pitch:lang", update);
+  })();
+
+  /* ── 7f) Contact terminal: types the command when scrolled into view ── */
+  (function term() {
+    var body = document.getElementById("termBody");
+    var cmdEl = document.getElementById("termCmd");
+    var out = document.getElementById("termOut");
+    var section = document.getElementById("contact");
+    if (!cmdEl || !section) return;
+    var played = false;
+    function play() {
+      if (played) return; played = true;
+      var cmd = T("contact.term.cmd");
+      var i = 0;
+      var timer = setInterval(function () {
+        cmdEl.textContent = cmd.slice(0, ++i);
+        if (i >= cmd.length) {
+          clearInterval(timer);
+          setTimeout(function () { out.hidden = false; }, reducedMotion ? 0 : 350);
+        }
+      }, reducedMotion ? 0 : 46);
+    }
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { play(); io.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(section);
+    } else {
+      play();
+    }
+    document.querySelectorAll(".term-copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var txt = b.getAttribute("data-copy") || "";
+        function done() {
+          var old = b.textContent;
+          b.textContent = T("contact.copied");
+          setTimeout(function () { b.textContent = T("contact.copy"); }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+        else done();
+      });
+    });
+  })();
+
 })();

@@ -51,13 +51,35 @@ Dann im Browser: `http://localhost:8124/`
   `js/main.js` als `RADAR_AUTO_MS` (Standard 5000 ms).
 - **Kontakt-Daten** in `js/config.js`.
 
+## TB/OS v13 — Konzept (Stand 12/2026)
+
+Die Pitch-Seite bootet als Mini-Terminal (`TB/OS v13`), dann folgt die
+alpine Scroll-Story. Interaktive Ebene auf leichtgewichtigem Vanilla JS/CSS/SVG
+(kein WebGL — Performance bleibt bei 100/100/100 in Lighthouse):
+
+- **Boot-Overlay**: tippt 6 Zeilen, ist per Klick/Taste/Scroll skip-fähig,
+  läuft einmal pro Session (sessionStorage), bei `prefers-reduced-motion`
+  gar nicht.
+- **⌘K / Ctrl-K Befehlspalette**: Sprung zu allen Abschnitten, E-Mail öffnen/
+  kopieren, LinkedIn, Sprachwechsel, Radar-Szenarien, `resume.html`,
+  Easter Egg `hire --tobias`.
+- **Skill-Baum** (`#skills`): SVG-Baum aus 4 Ästen + Satelliten. Klick auf
+  einen Ast füllt das Info-Panel und „Zum Radar" stellt das Radar oben um.
+- **Höhenmeter** in der Werdegangs-Sektion: 2002 = 850 m bis 2027 =
+  2.962 m (Zugspitze), folgt dem Scroll-Fortschritt.
+- **Kontakt-Terminal**: tippt `tobias --contact --now`, zeigt E-Mail +
+  LinkedIn mit Kopier-Buttons.
+- **Fast Path**: `resume.html` — sauberes, druckbares 1-Seiten-CV aus
+  denselben Fakten (verlinkt in Nav, Footer und Palette).
+
 ## Struktur
 
 ```
-index.html        Markup (DE default, data-i18n-Attribute)
-css/style.css     Design-System (cinematische Scroll-Ästhetik)
+index.html        Markup (DE default, data-i18n-Attribute) + Boot/⌘K/Terminal
+resume.html       Fast-Path: druckbares 1-Seiten-CV (print-CSS)
+css/style.css     Design-System + TB/OS-Block (Boot, Palette, Tree, Altimeter, Terminal)
 js/config.js      Kontakt + Default-Sprache
-js/i18n.js        DE/EN Copy + Language-Switcher
-js/main.js        rAF-Loop, Parallax, Zoom, Radar, FAQ, Rail-Dots
-assets/img/       Assets (Portrait, Ridges, Clouds)
+js/i18n.js        DE/EN Copy + Language-Switcher (+ data-i18n-ph)
+js/main.js        rAF-Loop, Parallax, Zoom, Radar, FAQ, Boot, ⌘K, Skill-Tree, Altimeter, Terminal
+assets/img/       Assets (WebP, Portrait 800px)
 ```

@@ -45,7 +45,7 @@ Dann im Browser: `http://localhost:8124/`
 
 - **Keine Betriebsgeheimnisse**: keine BMW-internen Details, keine
   Projektnamen, keine Budgets, keine Screenshots. Nur das, was der CV nennt.
-- **Radar-Werte** sind Richtwerte (keine Zertifikate) und liegen in
+- **Radar-Werte** sind eine grobe Selbsteinschätzung und liegen in
   `js/main.js` unter `RADAR.scenarios` — dort anpassen, wenn die
   Positionierung sich ändert. Der Auto-Cycle-Intervall steht in
   `js/main.js` als `RADAR_AUTO_MS` (Standard 5000 ms).

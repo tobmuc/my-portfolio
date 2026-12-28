@@ -27,5 +27,5 @@ Inter und Sofia Sans Extra Condensed, beide SIL Open Font License, lokal in `ass
 ## Deployment
 
 GitHub Pages, Branch `main`: https://tobmuc.github.io/my-portfolio/ 
-Nach CSS- oder JS-Änderungen `?v=3` in `index.html` hochzählen (Browser-Cache).
+Nach CSS- oder JS-Änderungen `?v=4` in `index.html` hochzählen (Browser-Cache).
 Frühere Fassungen: Tags `v1-alpine` und `v2-tbos`.

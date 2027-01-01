@@ -1,5 +1,5 @@
-/* Alle Texte DE / EN. index.html enthält die deutschen Texte zusätzlich fest,
-   damit die Seite auch ohne JavaScript lesbar ist: Änderungen an beiden Stellen. */
+/* Alle Texte DE / EN. Deutsch steht zusätzlich fest in index.html, Änderungen an beiden Stellen.
+   en/index.html wird daraus erzeugt: node tools/build-en.mjs */
 (function () {
   "use strict";
 
@@ -308,8 +308,8 @@
       "footer.copy": "© 2026 Tobias Burkard · Pitch CV",
       "footer.facts": "Updated in December 2026",
       "footer.top": "Back to top",
-      "nav.resume": "CV",
-      "cmdk.cmd.resume": "Classic CV (printable)",
+      "nav.resume": "CV (German)",
+      "cmdk.cmd.resume": "Classic CV (German, printable)",
       "tree.c.ai": "AI & GenAI",
       "tree.c.data": "Data & Analytics",
       "tree.c.sw": "Software & Cloud",
@@ -347,42 +347,10 @@
       "sk.methods": "Requirements Engineering, Business Analysis, IT Product Ownership, Scrum, Kanban, Jira, Confluence, ITIL v4, GDPR, Playwright, Selenium, Xray, Power Automate"
     }
   };
-  var META = {
-    de: "Pitch-CV von Tobias Burkard: Software Engineering, Data Engineering und GenAI. Schwerpunkte, Werdegang und Kontakt.",
-    en: "Pitch CV of Tobias Burkard: software engineering, data engineering and GenAI. Focus areas, career and contact."
-  };
-  var KEY = "pitch-cv-lang", current = "de";
 
-  function each(attr, fn) {
-    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
-      var v = COPY[current][el.getAttribute(attr)];
-      if (v != null) fn(el, v);
-    });
-  }
-  function apply(lang) {
-    current = COPY[lang] ? lang : "de";
-    document.documentElement.lang = current;
-    each("data-i18n", function (el, v) { el.textContent = v; });
-    each("data-i18n-aria", function (el, v) { el.setAttribute("aria-label", v); });
-    each("data-i18n-alt", function (el, v) { el.setAttribute("alt", v); });
-    document.querySelector('meta[name="description"]').setAttribute("content", META[current]);
-    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === current ? "true" : "false");
-    });
-  }
-  function initial() {
-    var q = new URLSearchParams(location.search).get("lang");
-    if (COPY[q]) return q;
-    try { var s = localStorage.getItem(KEY); if (COPY[s]) return s; } catch (e) { /* privater Modus */ }
-    return "de";
-  }
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-set-lang]");
-    if (!b) return;
-    apply(b.getAttribute("data-set-lang"));
-    try { localStorage.setItem(KEY, current); } catch (err) { /* privater Modus */ }
-  });
+  var lang = document.documentElement.lang === "en" ? "en" : "de";
+  /* alte Links mit ?lang=en */
+  if (lang === "de" && new URLSearchParams(location.search).get("lang") === "en") location.replace("en/" + location.hash);
 
-  window.pitchI18n = { apply: apply, t: function (k) { return COPY[current][k] || ""; } };
-  apply(initial());
+  window.pitchI18n = { copy: COPY, t: function (k) { return COPY[lang][k] || ""; } };
 })();

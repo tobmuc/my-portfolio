@@ -55,8 +55,8 @@ h2 { font-size: clamp(30px, 3.5vw, 44px); line-height: 1.18; letter-spacing: -.0
 .nav-panel nav a { text-decoration: none; padding: 6px 0; background: linear-gradient(var(--peri), var(--peri)) 0 100% / 0 3px no-repeat; transition: background-size .25s; }
 .nav-panel nav a:hover { background-size: 100% 3px; }
 .lang { display: flex; border: 1px solid var(--rule); }
-.lang button { padding: 5px 11px; font-size: 14px; line-height: 22px; }
-.lang [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lang a { text-decoration: none; padding: 5px 11px; font-size: 14px; line-height: 22px; }
+.lang [aria-current="true"] { background: var(--ink); color: #fff; }
 .burger { display: none; }
 
 /* ── Hero ── */
